@@ -22,7 +22,7 @@ A research project that verifies UAV mission plans. Each mission exists in sever
 - **Executive and model**: which actions are left unfinished.
 - **Ontology and plan**: for the missions with an ontology file, the actions, owning asset, preconditions and lidar concurrency.
 - **Ontology and the rest**: the endurance limit of each asset type (`asset_data.yaml` and the schema), vulnerability and risk threshold (classification and model), interval calibration factors and freeway speed probabilities (`operation_5b` model), and the classes behind the Prolog rules.
-- **Repo and thesis**: behaviour and PRISM results.
+- **Repo and thesis** (`docs/thesis.pdf`): behaviour and PRISM results. `docs/thesis-alignment.md` records where the repo differs.
 
 What is not a defect is listed at the end of this file.
 
