@@ -1,5 +1,3 @@
-# CLAUDE.md
-
 A research project that verifies UAV mission plans. Each mission exists in several forms that must stay in step.
 
 ## Forms
@@ -32,20 +30,9 @@ What is not a defect is listed at the end of this file.
 - Where the executive runs a plan differently from its model, the executive is the side to change.
 - Never change one form alone. Update the others in the same commit, comments included.
 - After changing a model, rerun PRISM and say whether any result changed.
-- Do not edit anything while auditing or answering a question.
-
 ## Tests are not enough
 
 `just test` checks every agreement above except the thesis and the full definitions of the ontology classes. Check those by reading the files.
-
-## Regenerate after a change
-
-| File | Command |
-| --- | --- |
-| `data/model-results.csv` | `just verify` |
-| `data/model-states/` | `just states` |
-| `data/mission-metrics.csv` | `just parse` |
-| `docs/model-comparison.md` | Edit by hand |
 
 ## Not defects
 
