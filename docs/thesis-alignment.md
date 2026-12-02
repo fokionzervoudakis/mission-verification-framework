@@ -12,6 +12,8 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | No endurance before an asset starts | `cecd2d6` | Yes, follows the models | Yes |
 | Sensor actions only while flying | `249e012` | Yes, follows the models | Yes |
 | Mission ends when an asset in flight has to wait | `bf80691` | Yes (sections 5.3 and 6.1.3) | Yes |
+| Sensor actions do not start an asset | `aa6253a` | Yes, extends "Sensor actions only while flying" | Yes |
+| A waiting asset stalls even with a sensor action left | `f575e8e` | Yes (section 6.1.3: kinetic actions run without a break) | Yes |
 | Unfinished actions reported | `c4b134f` | Not covered | Yes |
 | Duplicate, unknown and misowned ids rejected | `9c24e07`, `3cd5b1d`, `8f94cdd` | Yes (section 6.1.2) | Yes |
 | Misused lidar actions rejected | `9b7b955`, `ba63576` | Yes (section 4.1.3) | Yes |
