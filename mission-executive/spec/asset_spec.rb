@@ -1,18 +1,29 @@
-require 'minitest/autorun'
+require_relative 'spec_helper'
 require 'timeout'
 
 require_relative '../mission'
 
-class AssetTest < Minitest::Test
-  def test_asset_spends_no_endurance_before_its_first_action_can_run
-    run_pair(2, 2, 2).each { |action| assert_predicate action, :completed? }
+RSpec.describe Asset do
+  # Runs two assets of the given endurance with one action each, the second
+  # action waiting on the first, and returns the actions.
+  def run_pair(endurance, first, second)
+    actions = [Action.new(1, first), Action.new(2, second)]
+    actions.last.add_precondition(actions.first)
+    type = Class.new(Asset) { self.endurance = endurance }
+    assets = actions.map { |action| type.new(1).tap { |asset| asset.add_action(action) } }
+    Timeout.timeout(5) { Mission.execute(assets) }
+    actions
   end
 
-  def test_mission_ends_when_the_remaining_assets_can_never_start
-    run_pair(1, 2, 1).each { |action| refute_predicate action, :completed? }
+  it 'spends no endurance before its first action can run' do
+    expect(run_pair(2, 2, 2)).to all(be_completed)
   end
 
-  def test_idle_sensor_action_does_not_start_its_asset
+  it 'ends the mission when the remaining assets can never start' do
+    expect(run_pair(1, 2, 1).map(&:completed?)).to eq([false, false])
+  end
+
+  it 'is not started by an idle sensor action' do
     type = Class.new(Asset) { self.endurance = 10 }
     actions = [TraversePathSegmentAction.new(1, 8), TraversePathSegmentAction.new(2, 5)]
     actions.last.add_precondition(actions.first)
@@ -21,10 +32,10 @@ class AssetTest < Minitest::Test
 
     Mission.execute(assets)
 
-    actions.each { |action| assert_predicate action, :completed? }
+    expect(actions).to all(be_completed)
   end
 
-  def test_sensor_action_stops_when_no_kinetic_action_runs
+  it 'stops a sensor action when no kinetic action runs' do
     asset = Class.new(Asset) { self.endurance = 3 }.new(1)
     hover = HoverAction.new(1, 1)
     photo = PhotoSurveillanceAction.new(2, 2)
@@ -32,11 +43,11 @@ class AssetTest < Minitest::Test
 
     Mission.execute([asset])
 
-    assert_predicate hover, :completed?
-    refute_predicate photo, :completed?
+    expect(hover).to be_completed
+    expect(photo).not_to be_completed
   end
 
-  def test_mission_ends_when_an_asset_in_flight_has_to_wait
+  it 'ends the mission when an asset in flight has to wait' do
     type = Class.new(Asset) { self.endurance = 9 }
     actions = [Action.new(1, 1), Action.new(2, 1), Action.new(3, 2)]
     actions[1].add_precondition(actions[2])
@@ -46,10 +57,10 @@ class AssetTest < Minitest::Test
 
     Mission.execute(assets)
 
-    assert_equal [true, false, false], actions.map(&:completed?)
+    expect(actions.map(&:completed?)).to eq([true, false, false])
   end
 
-  def test_idle_sensor_action_does_not_hide_a_wait
+  it 'does not hide a wait behind an idle sensor action' do
     type = Class.new(Asset) { self.endurance = 20 }
     actions = [TraversePathSegmentAction.new(1, 8), TraversePathSegmentAction.new(2, 2),
                TraversePathSegmentAction.new(3, 2)]
@@ -60,10 +71,10 @@ class AssetTest < Minitest::Test
 
     Mission.execute(assets)
 
-    assert_equal [false, true, false], actions.map(&:completed?)
+    expect(actions.map(&:completed?)).to eq([false, true, false])
   end
 
-  def test_asset_with_only_a_sensor_action_left_does_not_end_the_mission
+  it 'does not end the mission with only a sensor action left' do
     type = Class.new(Asset) { self.endurance = 9 }
     actions = [TraversePathSegmentAction.new(1, 5), TraversePathSegmentAction.new(2, 1)]
     assets = actions.map { |action| type.new(1).tap { |asset| asset.add_action(action) } }
@@ -71,19 +82,6 @@ class AssetTest < Minitest::Test
 
     Mission.execute(assets)
 
-    actions.each { |action| assert_predicate action, :completed? }
-  end
-
-  private
-
-  # Runs two assets of the given endurance with one action each, the second
-  # action waiting on the first, and returns the actions.
-  def run_pair(endurance, first, second)
-    actions = [Action.new(1, first), Action.new(2, second)]
-    actions.last.add_precondition(actions.first)
-    type = Class.new(Asset) { self.endurance = endurance }
-    assets = actions.map { |action| type.new(1).tap { |asset| asset.add_action(action) } }
-    Timeout.timeout(5) { Mission.execute(assets) }
-    actions
+    expect(actions).to all(be_completed)
   end
 end
