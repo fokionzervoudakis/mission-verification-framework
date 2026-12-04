@@ -1,36 +1,14 @@
-require 'minitest/autorun'
+require_relative 'spec_helper'
 require 'open3'
 require 'yaml'
 
 require_relative '../action'
 
-class ClassifierTest < Minitest::Test
-  Dir['../prolog-kb/operation_*.pl'].each do |file|
-    operation = File.basename(file, '.pl')
-
-    define_method("test_#{operation}_classifications_match_the_annotations") do
-      assert_equal annotated(File.read(file)), classified(classify(file))
-    end
-
-    define_method("test_#{operation}_classification_file_is_confirmed") do
-      refute_empty assigned(operation)
-
-      assert_empty assigned(operation) - classified(classify(file))
-    end
-
-    define_method("test_#{operation}_facts_match_the_plan") do
-      facts = File.read(file).scan(/^(\w+)\(([\w, ]+)\)\.$/).map { |fact, terms| [fact, *terms.split(', ')] }
-
-      assert_equal planned(operation).sort, facts.sort
-    end
-  end
-
-  private
-
+RSpec.describe 'classifier' do
   # The facts a plan calls for: its assets, its kinetic actions, who owns
   # them and what they wait for.
   def planned(operation)
-    plan = YAML.safe_load_file("operations/#{operation}.yaml")
+    plan = YAML.safe_load_file("#{ROOT}/mission-executive/operations/#{operation}.yaml")
     kinetic = plan.fetch('Action').select { |type, _actions| Object.const_get(type) < KineticAction }
     names = kinetic.flat_map { |type, actions| actions.map { |action| [action['id'], term(type, action['id'])] } }.to_h
 
@@ -61,7 +39,7 @@ class ClassifierTest < Minitest::Test
 
   def classify(file)
     output, status = Open3.capture2('swipl', '--on-error=status', '-q', '-s', file, '-t', 'halt')
-    assert_predicate status, :success?
+    expect(status).to be_success
 
     output
   end
@@ -70,7 +48,7 @@ class ClassifierTest < Minitest::Test
   # name the knowledge base uses: actions are numbered by id, assets within
   # their type.
   def assigned(operation)
-    YAML.safe_load_file("classifications/#{operation}.yaml").flat_map do |kind, types|
+    YAML.safe_load_file("#{ROOT}/mission-executive/classifications/#{operation}.yaml").flat_map do |kind, types|
       types.flat_map do |type, elements|
         elements.each_with_index.filter_map do |element, index|
           next unless element['type']
@@ -93,5 +71,25 @@ class ClassifierTest < Minitest::Test
   def classified(output)
     results = output.gsub(/\e\[\d+m/, '').scan(/^(Success|Warning): (\w+) is (?:not )?an? (.+)$/)
     results.map { |result, element, classification| [element, classification, result == 'Success'] }
+  end
+
+  Dir["#{ROOT}/prolog-kb/operation_*.pl"].each do |file|
+    operation = File.basename(file, '.pl')
+
+    it "#{operation} classifications match the annotations" do
+      expect(classified(classify(file))).to eq(annotated(File.read(file)))
+    end
+
+    it "#{operation} classification file is confirmed" do
+      expect(assigned(operation)).not_to be_empty
+
+      expect(assigned(operation) - classified(classify(file))).to be_empty
+    end
+
+    it "#{operation} facts match the plan" do
+      facts = File.read(file).scan(/^(\w+)\(([\w, ]+)\)\.$/).map { |fact, terms| [fact, *terms.split(', ')] }
+
+      expect(facts.sort).to eq(planned(operation).sort)
+    end
   end
 end

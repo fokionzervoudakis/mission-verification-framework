@@ -37,7 +37,7 @@ generate:
 [group('dev')]
 test:
     @echo "{{RED}}{{BOLD}}Running tests...{{RESET}}"
-    @cd mission-executive/ && ruby -e 'Dir["./test/*_test.rb"].each { |file| require file }'
+    @bundle exec rspec mission-executive/spec
 
 # Lint sources
 [group('dev')]

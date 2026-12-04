@@ -1,5 +1,6 @@
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
 
 # Limits a method's assignments, branches (calls) and conditions.
 Metrics/AbcSize:
@@ -28,3 +29,8 @@ Style/FrozenStringLiteralComment:
 # Allows one top-level class or module per file.
 Style/OneClassPerFile:
   Enabled: false
+
+# Limits a block to 25 lines; a spec file is one describe block.
+Metrics/BlockLength:
+  Exclude:
+    - '**/*_spec.rb'

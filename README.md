@@ -14,7 +14,7 @@ Validate all mission plans, or one plan given by its path from the repository ro
 
 ```bash
 just validate
-just validate mission-executive/test/invalid_plan.yaml
+just validate mission-executive/spec/invalid_plan.yaml
 ```
 
 Execute individual mission plans. Use the optional parameter ```filter``` to output the execution stack of each method call to the standard output stream.
