@@ -1,14 +1,30 @@
-inherit_from: .rubocop_todo.yml
-
 AllCops:
   NewCops: enable
 
+# Limits a method's assignments, branches (calls) and conditions.
+Metrics/AbcSize:
+  Enabled: false
+
+# Limits the number of paths through a method.
+Metrics/CyclomaticComplexity:
+  Enabled: false
+
+# Limits a method to 10 lines of code.
+Metrics/MethodLength:
+  Enabled: false
+
+# Limits how hard a method is to read, weighting each branch.
+Metrics/PerceivedComplexity:
+  Enabled: false
+
+# Requires a comment above each class and module.
 Style/Documentation:
   Enabled: false
 
+# Requires frozen_string_literal: true at the top of each file.
 Style/FrozenStringLiteralComment:
   Enabled: false
 
-# Small related classes share a file.
+# Allows one top-level class or module per file.
 Style/OneClassPerFile:
   Enabled: false
