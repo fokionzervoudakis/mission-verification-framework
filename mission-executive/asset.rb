@@ -38,9 +38,7 @@ class Asset
   # one of them must be able to run. A sensor action does not keep it flying.
   def stalled?
     kinetic = @actions.grep_v(SensorAction)
-    started? && kinetic.any? && kinetic.none? do |action|
-      action.ready?
-    end
+    started? && kinetic.any? && kinetic.none?(&:ready?)
   end
 
   def finish_tick
@@ -48,9 +46,7 @@ class Asset
       action.notify if action.completed?
     end
 
-    @actions.delete_if do |action|
-      action.completed?
-    end
+    @actions.delete_if(&:completed?)
   end
 
   def completed?
