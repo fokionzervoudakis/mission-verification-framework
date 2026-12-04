@@ -2,7 +2,7 @@ require_relative 'op_loader'
 
 class ClassLoader < OpLoader
   def initialize(operation)
-    super(operation)
+    super
     @class_file = load_file(operation, :classifications)
     load(:actions, :type)
     load(:assets, :type)

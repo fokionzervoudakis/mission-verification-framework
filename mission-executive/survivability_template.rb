@@ -19,7 +19,7 @@ end
 
 class ThreatLoader < ClassLoader
   def initialize(operation)
-    super(operation)
+    super
     load(:actions, :incursion, :siblings)
     load(:assets, :raf, :vulnerability)
   end
@@ -45,7 +45,7 @@ module SurvivabilityTemplate
   end
 
   def self.generate_formulas
-    durations = String.new
+    durations = ''
 
     @asset.kinetic_actions.each do |action|
       next if action.incursion.nil?
@@ -72,7 +72,7 @@ formula raf#{@asset.id} = #{sad} / tkad#{@asset.id};
   end
 
   def self.generate_kinetic_action_modules
-    commands = String.new
+    commands = ''
 
     @asset.kinetic_actions.each do |action|
       next if action.incursion.nil?
@@ -97,10 +97,10 @@ endmodule
   end
 
   def self.generate_sensor_action_modules
-    commands = String.new
+    commands = ''
 
     @asset.kinetic_actions.each do |action|
-      siblings = String.new
+      siblings = ''
 
       @asset.sensor_actions.each do |sensor_action|
         if sensor_action.siblings.include?(action.id)

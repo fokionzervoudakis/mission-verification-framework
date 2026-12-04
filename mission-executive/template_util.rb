@@ -46,5 +46,6 @@ end
 
 class KineticAction < Action
   include TypeUtil
+
   attr_reader :id
 end

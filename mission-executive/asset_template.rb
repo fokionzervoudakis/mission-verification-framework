@@ -47,7 +47,7 @@ module AssetTemplate
   end
 
   def self.generate(asset)
-    commands = String.new
+    commands = ''
 
     asset.kinetic_actions.each do |kinetic_action|
       action = "[#{action_name kinetic_action}]"

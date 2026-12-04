@@ -9,7 +9,7 @@ class LidarAction; include ActionUtil end
 
 module PropertyTemplate
   def self.generate(actions)
-    properties = String.new
+    properties = ''
     actions.each do |action|
       prefix = properties.empty? ? 'd' : ' & d'
       property = get_property(action)
