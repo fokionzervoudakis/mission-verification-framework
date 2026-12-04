@@ -41,9 +41,11 @@ class OpLoader
 
   def initialize(operation)
     @op_file = load_file operation
-    collections = %i[actions concurrencies preconditions assets]
-    collections.each { |collection| instance_variable_set("@#{collection}", {}) }
-    collections.each { |collection| send("load_#{collection}") }
+    @actions = {}
+    @concurrencies = {}
+    @preconditions = {}
+    @assets = {}
+    %i[actions concurrencies preconditions assets].each { |collection| send("load_#{collection}") }
   end
 
   # Ids of the actions left unfinished.

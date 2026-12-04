@@ -19,10 +19,10 @@ end
     :const,
     :dtmc,
     :endmodule,
-    :false, :formula,
+    'false', :formula,
     :init, :int,
     /mod\(/, /^module/,
-    :true
+    'true'
   ],
   operators: [
     %r{[!&*+<=?|]| / },
