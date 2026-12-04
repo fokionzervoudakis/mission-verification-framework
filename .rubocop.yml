@@ -11,11 +11,4 @@ Style/FrozenStringLiteralComment:
 
 # Small related classes share a file.
 Style/OneClassPerFile:
-  Exclude:
-    - 'mission-executive/action.rb'
-    - 'mission-executive/asset.rb'
-    - 'mission-executive/asset_template.rb'
-    - 'mission-executive/core.rb'
-    - 'mission-executive/property_template.rb'
-    - 'mission-executive/survivability_template.rb'
-    - 'mission-executive/template_util.rb'
+  Enabled: false
