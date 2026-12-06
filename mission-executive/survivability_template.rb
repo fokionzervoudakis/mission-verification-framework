@@ -81,7 +81,7 @@ formula raf#{@asset.id} = #{sad} / tkad#{@asset.id};
         action: "[#{AssetTemplate.action_name(action)}]",
         guard1: "!a#{@asset.id}d & actn#{action.id}_tai",
         guard2: " a#{@asset.id}d | !actn#{action.id}_tai",
-        update: "#{1 - @asset.vulnerability}:(a#{@asset.id}d'=false) + " \
+        update: "#{complement @asset.vulnerability}:(a#{@asset.id}d'=false) + " \
                 "#{@asset.vulnerability}:(a#{@asset.id}d'=true)"
       }
 

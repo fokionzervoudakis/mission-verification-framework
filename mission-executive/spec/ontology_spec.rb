@@ -78,6 +78,22 @@ RSpec.describe 'ontology' do
     end
   end
 
+  # The traffic surveillance template reads them from the classification.
+  it 'matches the freeway sections in the operation_5b classification' do
+    classification = YAML.safe_load_file("#{ROOT}/mission-executive/classifications/operation_5b.yaml")
+    lidar_actions = classification.dig('Action', 'LidarAction')
+
+    expect(lidar_actions.size).to eq(2)
+    lidar_actions.each do |lidar|
+      level = lidar.fetch('speed').capitalize
+
+      expect(lidar.fetch('interval_calibration_factor')).to eq(value(traffic, "#{level}IntervalCalibrationFactor"))
+      moves.each_key do |property|
+        expect(lidar.fetch(rule_name(property))).to eq(restriction(traffic, "#{level}SpeedFreewaySection", property))
+      end
+    end
+  end
+
   # Each class of the classification ontology is a Prolog rule of the same
   # name, and each rule marked as an OWL class is one of them.
   it 'matches its classes to the prolog rules' do

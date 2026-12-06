@@ -1,5 +1,10 @@
 require_relative 'class_loader'
 
+# 1 minus the probabilities, rounded so that 1 - 0.7 prints as 0.3.
+def complement(*probabilities)
+  (1 - probabilities.sum).round(10)
+end
+
 module ActionUtil
   def self.respondent(*method_names)
     method_names.each do |name|
