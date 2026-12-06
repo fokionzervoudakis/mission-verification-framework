@@ -28,6 +28,7 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | Comment markers not counted as tokens | `5f354d2` | In intent (section 6.2.1), not in the figures | Yes |
 | PRISM results recorded and compared | `cb5031d`, `fb0d67e` | Not covered | Yes |
 | Model states exported | `f22cd92` | Not covered | Yes |
+| Lidar template generates the `operation_5a` and `operation_5b` lidar and freeway-section constructs | uncommitted | Yes (Listings 4.31 and 4.32, Appendix F.98) | Yes |
 | Tests pinning the forms to each other | `d894e9e`, `a193940`, `1372cca` | Not covered | Yes |
 | `CLAUDE.md` alignment rules | `df555fd`, `1db48df`, `7ec6e3f` | Not covered | Yes |
 

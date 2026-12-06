@@ -7,3 +7,18 @@ Action:
   TraversePathSegmentAction:
     - id: 2
       type: default
+  LidarAction:
+    - id: 4
+      interval_calibration_factor: 2
+      section: 1
+      speed: low
+      approaches_minimum_speed: 0.3
+      exceeds_minimum_speed: 0.7
+      exceeds_nominal_speed: 0.4
+    - id: 5
+      interval_calibration_factor: 3
+      section: 2
+      speed: high
+      approaches_minimum_speed: 0.2
+      exceeds_minimum_speed: 0.9
+      exceeds_nominal_speed: 0.5

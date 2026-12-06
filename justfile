@@ -31,6 +31,7 @@ generate:
     @cd mission-executive/ && \
         ./asset_template.rb && \
         ./survivability_template.rb && \
+        ./traffic_template.rb && \
         ./property_template.rb
 
 # Run tests
