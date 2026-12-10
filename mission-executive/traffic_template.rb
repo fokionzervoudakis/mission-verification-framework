@@ -89,7 +89,7 @@ module FreewaySection#{id}
   spd#{id} : [0..2] init 1;
   #{label} spd#{id}=0 -> #{complement exceeds_minimum}:(spd#{id}'=0) + #{exceeds_minimum}:(spd#{id}'=1);
   #{label} spd#{id}=1 -> #{approaches_minimum}:(spd#{id}'=0) + \
-#{complement exceeds_nominal, approaches_minimum}:(spd#{id}'=1) + #{exceeds_nominal}:(spd#{id}'=2);
+#{complement(exceeds_nominal, approaches_minimum)}:(spd#{id}'=1) + #{exceeds_nominal}:(spd#{id}'=2);
   #{label} spd#{id}=2 -> #{complement exceeds_nominal}:(spd#{id}'=1) + #{exceeds_nominal}:(spd#{id}'=2);
 endmodule
 )

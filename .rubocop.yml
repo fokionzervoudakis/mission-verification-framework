@@ -1,6 +1,7 @@
 AllCops:
   NewCops: enable
   SuggestExtensions: false
+  TargetRubyVersion: 4.0
 
 # Limits a method's assignments, branches (calls) and conditions.
 Metrics/AbcSize:
