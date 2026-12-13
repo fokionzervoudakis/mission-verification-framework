@@ -19,22 +19,12 @@ RSpec.describe 'templates' do
     %w[3k 3l 3m 3n 3o 3p 3q 3r] => ['d4=0']
   }.flat_map { |ids, conjuncts| ids.map { |id| ["operation_#{id}", conjuncts] } }.to_h
 
-  # Templates print endurance and durations as numbers, where models name them
-  # with max_ constants.
-  def expect_commands_in_model(template, operation)
-    model = commands(maxima(expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))))
-
-    generated = commands(generate(template, operation))
-    expect(generated).not_to be_empty
-
-    expect(generated - model).to be_empty
-  end
-
-  def expect_properties_in_model(template, operation)
-    generated = conjuncts(generate(template, operation))
-    expect(generated).not_to be_empty
-
-    expect(generated - model_conjuncts(operation)).to be_empty
+  # The templates that print constructs for an operation.
+  templates = lambda do |operation|
+    names = %w[asset property]
+    names.push('survivability') if vulnerable.include?(operation)
+    names.push('traffic') if traffic.include?(operation)
+    names.map { |name| "#{ROOT}/mission-executive/#{name}_template.rb" }
   end
 
   def model_conjuncts(operation)
@@ -48,13 +38,15 @@ RSpec.describe 'templates' do
     generated
   end
 
-  # The guarded commands in PRISM source, without comments, alignment or
-  # parentheses around a lone variable.
-  def commands(source)
-    source.lines.map { |line| line.sub(%r{//.*}, '').gsub(/\((\w+)\)/, '\\1').squeeze(' ').strip }.grep(/\A\[/)
+  # The lines of PRISM source, without comments, alignment, properties, the
+  # headings the templates print or parentheses around a lone variable.
+  def constructs(source)
+    lines = source.lines.map { |line| line.sub(%r{//.*}, '').gsub(/\((\w+)\)/, '\\1').squeeze(' ').strip }
+    lines.grep_v(/\A(P=\?|[=-]+\z|.* for operation_\w+\.\.\.\z|\z)/)
   end
 
-  # PRISM source with each max_ constant replaced by its value.
+  # PRISM source with each max_ constant replaced by its value. Templates print
+  # endurance and durations as numbers, where models name them with constants.
   def maxima(source)
     source.scan(/^const int (max_\w+) *= *(\d+);/).reduce(source) do |text, (name, value)|
       text.gsub(/\b#{name}\b/, value)
@@ -66,46 +58,25 @@ RSpec.describe 'templates' do
     source.scan(/^P=\? \[ F (.*) \]$/).flatten.flat_map { |property| property.split(' & ') }
   end
 
-  vulnerable.each do |operation|
-    it "#{operation} survivability commands match the model" do
-      expect_commands_in_model "#{ROOT}/mission-executive/survivability_template.rb", operation
-    end
-
-    it "#{operation} survivability property matches the model" do
-      expect_properties_in_model "#{ROOT}/mission-executive/survivability_template.rb", operation
-    end
-  end
-
-  traffic.each do |operation|
-    it "#{operation} traffic surveillance commands match the model" do
-      expect_commands_in_model "#{ROOT}/mission-executive/traffic_template.rb", operation
-    end
-
-    next unless operation == 'operation_5b'
-
-    it "#{operation} traffic surveillance properties match the model" do
-      expect_properties_in_model "#{ROOT}/mission-executive/traffic_template.rb", operation
-    end
-  end
-
   Dir["#{ROOT}/mission-executive/operations/operation_*.yaml"].each do |file|
     operation = File.basename(file, '.yaml')
 
     it "#{operation} model property is generated" do
-      templates = ["#{ROOT}/mission-executive/property_template.rb"]
-      templates.push("#{ROOT}/mission-executive/survivability_template.rb") if vulnerable.include?(operation)
-      templates.push("#{ROOT}/mission-executive/traffic_template.rb") if traffic.include?(operation)
-      generated = templates.flat_map { |template| conjuncts(generate(template, operation)) }
+      generated = templates[operation].flat_map { |template| conjuncts(generate(template, operation)) }
 
       expect(model_conjuncts(operation) - generated).to eq(ungenerated.fetch(operation, []))
     end
 
-    it "#{operation} asset commands match the model" do
-      expect_commands_in_model "#{ROOT}/mission-executive/asset_template.rb", operation
-    end
+    it "#{operation} model has every line the templates print" do
+      model = constructs(maxima(expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))))
 
-    it "#{operation} property matches the model" do
-      expect_properties_in_model "#{ROOT}/mission-executive/property_template.rb", operation
+      templates[operation].each do |template|
+        generated = generate(template, operation)
+        expect(constructs(generated) + conjuncts(generated)).not_to be_empty
+
+        expect(constructs(generated) - model).to be_empty
+        expect(conjuncts(generated) - model_conjuncts(operation)).to be_empty
+      end
     end
   end
 end
