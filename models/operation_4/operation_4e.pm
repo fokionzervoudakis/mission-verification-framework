@@ -65,14 +65,14 @@ endmodule
 //
 
 const int start2 = 15; // threat area incursion start for TraversePathSegmentAction2
-const int start3 = 30; // threat area incursion start for HoverAction1
-const int start4 = 30; // threat area incursion start for TraversePathSegmentAction3
+const int start3 = 30; // threat area incursion start for HoverAction3
+const int start4 = 30; // threat area incursion start for TraversePathSegmentAction4
 const int finish2 = 0; // threat area incursion end for TraversePathSegmentAction2
-const int finish3 = 0; // threat area incursion end for HoverAction1
-const int finish4 = 5; // threat area incursion end for TraversePathSegmentAction3
+const int finish3 = 0; // threat area incursion end for HoverAction3
+const int finish4 = 5; // threat area incursion end for TraversePathSegmentAction4
 formula actn2_tai = d2>finish2 & d2<=start2; // threat area incursion during TraversePathSegmentAction2
-formula actn3_tai = d3>finish3 & d3<=start3; // threat area incursion during HoverAction1
-formula actn4_tai = d4>finish4 & d4<=start4; // threat area incursion during TraversePathSegmentAction3
+formula actn3_tai = d3>finish3 & d3<=start3; // threat area incursion during HoverAction3
+formula actn4_tai = d4>finish4 & d4<=start4; // threat area incursion during TraversePathSegmentAction4
 
 module Hummingbird1_Survivability
 

@@ -31,6 +31,7 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | Lidar template generates the `operation_5a` and `operation_5b` lidar and freeway-section constructs | `7c33fd7` | Yes (Listings 4.31 and 4.32, Appendix F.98) | Yes |
 | Tests pinning the forms to each other | `d894e9e`, `a193940`, `1372cca` | Not covered | Yes |
 | `CLAUDE.md` alignment rules | `df555fd`, `1db48df`, `7ec6e3f` | Not covered | Yes |
+| Threat area comments corrected in `operation_4b` to `operation_4f` | pending | Yes; the thesis listings have the slip | Yes, minor |
 
 ## Accepted differences
 
