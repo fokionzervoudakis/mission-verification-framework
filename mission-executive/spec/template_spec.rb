@@ -58,6 +58,13 @@ RSpec.describe 'templates' do
     source.scan(/^P=\? \[ F (.*) \]$/).flatten.flat_map { |property| property.split(' & ') }
   end
 
+  # The commands that let a hover or traverse action wait, by module.
+  def waiting_commands(source)
+    source.scan(/^module ((?:Hover|TraversePathSegment)Action\d+)$(.*?)^endmodule/m).to_h do |name, body|
+      [name, constructs(body).grep(/\A\[\w+\] d\d+>0( \| d\d+>0)* -> true;\z/)]
+    end
+  end
+
   Dir["#{ROOT}/mission-executive/operations/operation_*.yaml"].each do |file|
     operation = File.basename(file, '.yaml')
 
@@ -65,6 +72,13 @@ RSpec.describe 'templates' do
       generated = templates[operation].flat_map { |template| conjuncts(generate(template, operation)) }
 
       expect(model_conjuncts(operation) - generated).to eq(ungenerated.fetch(operation, []))
+    end
+
+    it "#{operation} waiting commands are generated" do
+      model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
+      generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
+
+      expect(waiting_commands(generated)).to eq(waiting_commands(model))
     end
 
     it "#{operation} model has every line the templates print" do

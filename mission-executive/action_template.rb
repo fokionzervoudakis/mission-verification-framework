@@ -12,12 +12,24 @@ module ActionTemplate
     asset = action.asset.id
     guard = [*waits(action).map { |subject| "d#{subject.id}=0" }, "d#{id}>0", "e#{asset}>0"].join(' & ')
 
+    step = AssetTemplate.action_name(action)
+    commands = [*waiting_command(action, step), "[#{step}] #{guard} -> (d#{id}'=d#{id}-1);"]
+
     puts %(
 module #{action.class}#{id}
   d#{id} : [0..#{action.duration}] init #{action.duration};
-  [#{AssetTemplate.action_name action}] #{guard} -> (d#{id}'=d#{id}-1);
+  #{commands.join("\n#{"\s" * 2}")}
 endmodule
 )
+  end
+
+  # A shared step must be able to run while the action waits for its own asset.
+  # A leading subject runs on its own step, so it needs no such command.
+  def self.waiting_command(action, step)
+    return unless step.start_with?('asst')
+
+    subjects = action.subjects.select { |subject| subject.asset == action.asset && subject.type != :leading_subject }
+    "[#{step}] #{subjects.map { |subject| "d#{subject.id}>0" }.join(' | ')} -> true;" if subjects.any?
   end
 
   # A leading subject runs on its own step, so an action of another asset
