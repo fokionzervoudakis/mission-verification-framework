@@ -1,6 +1,6 @@
 # Thesis alignment
 
-An audit of the commits against the thesis this repository supports: *Cascading Verification: An Integrated Method for Domain-Specific Model Checking* (University College London).
+The changes in this repository that affect what the thesis describes: *Cascading Verification: An Integrated Method for Domain-Specific Model Checking* (University College London).
 
 No commit changes a PRISM result. Mission A still succeeds with probability 0.299, and Mission 5b still gives 0.651 and 0.625.
 
@@ -14,7 +14,6 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | Mission ends when an asset in flight has to wait | `bf80691` | Yes (sections 5.3 and 6.1.3) | Yes |
 | Sensor actions do not start an asset | `aa6253a` | Yes, extends "Sensor actions only while flying" | Yes |
 | A waiting asset stalls even with a sensor action left | `f575e8e` | Yes (section 6.1.3: kinetic actions run without a break) | Yes |
-| Unfinished actions reported | `c4b134f` | Not covered | Yes |
 | Duplicate, unknown and misowned ids rejected | `9c24e07`, `3cd5b1d`, `8f94cdd` | Yes (section 6.1.2) | Yes |
 | Misused lidar actions rejected | `9b7b955`, `ba63576` | Yes (section 4.1.3) | Yes |
 | Durations and intervals at least 1 | `49566ee` | Not stated | Yes, minor |
@@ -26,12 +25,8 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | Primary asset chosen once per plan | `c4dccf1` | Yes (section 5.3) | Yes |
 | `coordinates` key counted as a token | `9b1eb3f` | No, changes Table 6.1 | Yes |
 | Comment markers not counted as tokens | `5f354d2` | In intent (section 6.2.1), not in the figures | Yes |
-| PRISM results recorded and compared | `cb5031d`, `fb0d67e` | Not covered | Yes |
-| Model states exported | `f22cd92` | Not covered | Yes |
 | Lidar template generates the `operation_5a` and `operation_5b` lidar and freeway-section constructs | `7c33fd7` | Yes (Listings 4.31 and 4.32, Appendix F.98) | Yes |
-| Tests pinning the forms to each other | `d894e9e`, `a193940`, `1372cca` | Not covered | Yes |
-| `CLAUDE.md` alignment rules | `df555fd`, `1db48df`, `7ec6e3f` | Not covered | Yes |
-| Threat area comments corrected in `operation_4b` to `operation_4f` | pending | Yes; the thesis listings have the slip | Yes, minor |
+| Threat area comments corrected in `operation_4b` to `operation_4f` | `30e094f` | Yes; the thesis listings have the slip | Yes, minor |
 
 ## Accepted differences
 
