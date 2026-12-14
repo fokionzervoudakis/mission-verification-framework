@@ -21,7 +21,7 @@ RSpec.describe 'templates' do
 
   # The templates that print constructs for an operation.
   templates = lambda do |operation|
-    names = %w[asset property]
+    names = %w[asset action property]
     names.push('survivability') if vulnerable.include?(operation)
     names.push('traffic') if traffic.include?(operation)
     names.map { |name| "#{ROOT}/mission-executive/#{name}_template.rb" }

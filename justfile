@@ -30,6 +30,7 @@ generate:
     @echo "{{RED}}{{BOLD}}Generating PRISM code from templates...{{RESET}}"
     @cd mission-executive/ && \
         ./asset_template.rb && \
+        ./action_template.rb && \
         ./survivability_template.rb && \
         ./traffic_template.rb && \
         ./property_template.rb
