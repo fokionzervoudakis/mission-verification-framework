@@ -86,6 +86,13 @@ RSpec.describe 'templates' do
       expect(generated).to match_array(model)
     end
 
+    it "#{operation} model type is generated" do
+      model = constructs(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0))).first
+      generated = constructs(generate("#{ROOT}/mission-executive/asset_template.rb", operation)).first
+
+      expect(generated).to eq(model)
+    end
+
     it "#{operation} waiting commands are generated" do
       model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)

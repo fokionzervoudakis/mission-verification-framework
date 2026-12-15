@@ -101,6 +101,7 @@ if $PROGRAM_NAME == __FILE__
     puts('=' * 50)
     puts "asset modules for #{operation}..."
     puts('-' * 50)
+    puts 'dtmc'
     AssetTemplate.reset
     ClassLoader.new(operation).assets.each { |asset| AssetTemplate.generate asset }
   end
