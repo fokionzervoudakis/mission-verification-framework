@@ -74,6 +74,13 @@ RSpec.describe 'templates' do
       expect(model_conjuncts(operation) - generated).to eq(ungenerated.fetch(operation, []))
     end
 
+    it "#{operation} model properties are generated whole", unless: ungenerated.include?(operation) do
+      model = File.read(Dir["#{ROOT}/models/*/#{operation}.pctl"].fetch(0)).scan(/^P=\?.*$/)
+      generated = templates[operation].flat_map { |template| generate(template, operation).scan(/^P=\?.*$/) }
+
+      expect(generated).to match_array(model)
+    end
+
     it "#{operation} waiting commands are generated" do
       model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)

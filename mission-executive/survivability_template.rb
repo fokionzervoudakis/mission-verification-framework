@@ -41,7 +41,6 @@ module SurvivabilityTemplate
     generate_formulas
     generate_kinetic_action_modules(&@command)
     generate_sensor_action_modules(&@command) unless asset.sensor_actions.empty?
-    generate_properties
   end
 
   def self.generate_formulas
@@ -126,10 +125,6 @@ module SensorActionCounter#{@asset.id}
   #{commands}
 endmodule
 )
-  end
-
-  def self.generate_properties
-    puts "P=? [ F !a#{@asset.id}d & raf#{@asset.id}>#{@asset.raf} ]"
   end
 end
 
