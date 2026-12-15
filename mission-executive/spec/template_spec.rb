@@ -50,14 +50,6 @@ RSpec.describe 'templates' do
     lines.grep_v(/\A(P=\?|[=-]+\z|.* for operation_\w+\.\.\.\z|\z)/)
   end
 
-  # PRISM source with each max_ constant replaced by its value. Templates print
-  # endurance and durations as numbers, where models name them with constants.
-  def maxima(source)
-    source.scan(/^const int (max_\w+) *= *(\d+);/).reduce(source) do |text, (name, value)|
-      text.gsub(/\b#{name}\b/, value)
-    end
-  end
-
   # The conjuncts of the "P=? [ F a & b ]" properties in PRISM source.
   def conjuncts(source)
     source.scan(/^P=\? \[ F (.*) \]$/).flatten.flat_map { |property| property.split(' & ') }
@@ -101,7 +93,7 @@ RSpec.describe 'templates' do
     end
 
     it "#{operation} model has every line the templates print" do
-      model = constructs(maxima(expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))))
+      model = constructs(expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0))))
 
       templates[operation].each do |template|
         generated = generate(template, operation)

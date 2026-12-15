@@ -58,8 +58,10 @@ module AssetTemplate
     end
 
     puts %(
+const int max_e#{asset.id} = #{asset.endurance};
+
 module #{asset.class}#{asset.id}
-  e#{asset.id} : [0..#{asset.endurance}] init #{asset.endurance};
+  e#{asset.id} : [0..max_e#{asset.id}] init max_e#{asset.id};
   #{commands}
   [#{last_action_name asset.last}] e#{asset.id}=0 | d#{asset.last.id}=0 -> true;
 endmodule

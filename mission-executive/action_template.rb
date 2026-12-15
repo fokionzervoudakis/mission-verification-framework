@@ -16,8 +16,10 @@ module ActionTemplate
     commands = [*waiting_command(action, step), "[#{step}] #{guard} -> (d#{id}'=d#{id}-1);"]
 
     puts %(
+const int max_d#{id} = #{action.duration};
+
 module #{action.class}#{id}
-  d#{id} : [0..#{action.duration}] init #{action.duration};
+  d#{id} : [0..max_d#{id}] init max_d#{id};
   #{commands.join("\n#{"\s" * 2}")}
 endmodule
 )

@@ -43,7 +43,7 @@ module TrafficTemplate
   # Listing 4.31: a lidar action that monitors a freeway section.
   def self.generate_lidar(action, hover, label)
     id = action.id
-    reading = "mod(d#{hover.id}, ci#{id})=0 & r#{id}<#{hover.duration}"
+    reading = "mod(d#{hover.id}, ci#{id})=0 & r#{id}<max_d#{hover.id}"
     section = "spd#{action.section}=2"
 
     puts %(
@@ -52,7 +52,7 @@ const int icf#{id} = #{action.interval_calibration_factor};
 formula ci#{id} = nse#{id} ? i#{id} * icf#{id} : i#{id};
 
 module LidarAction#{id}
-  r#{id} : [0..#{hover.duration}] init 0;
+  r#{id} : [0..max_d#{hover.id}] init 0;
   nse#{id} : bool init false;
   #{label} #{reading} & #{section} -> (r#{id}'=r#{id}+1)&(nse#{id}'=true);
   #{label} #{reading} & !#{section} -> (r#{id}'=r#{id}+1)&(nse#{id}'=false);
@@ -70,8 +70,8 @@ endmodule
 const int i#{id} = #{action.interval};
 
 module LidarAction#{id}
-  r#{id} : [0..#{hover.duration}] init 0;
-  #{label} mod(d#{hover.id}, i#{id})=0 & r#{id}<#{hover.duration} -> (r#{id}'=r#{id}+1);
+  r#{id} : [0..max_d#{hover.id}] init 0;
+  #{label} mod(d#{hover.id}, i#{id})=0 & r#{id}<max_d#{hover.id} -> (r#{id}'=r#{id}+1);
   #{label} !mod(d#{hover.id}, i#{id})=0 -> true;
 endmodule
 )
