@@ -31,11 +31,16 @@ RSpec.describe 'templates' do
     conjuncts(File.read(Dir["#{ROOT}/models/*/#{operation}.pctl"].fetch(0)))
   end
 
-  def generate(template, operation)
-    generated, status = Open3.capture2(template, operation)
-    expect(status).to be_success
+  # Each template runs once per operation; the tests share its output.
+  outputs = {}
 
-    generated
+  define_method(:generate) do |template, operation|
+    outputs[[template, operation]] ||= begin
+      generated, status = Open3.capture2(template, operation)
+      expect(status).to be_success
+
+      generated
+    end
   end
 
   # The lines of PRISM source, without comments, alignment, properties, the
