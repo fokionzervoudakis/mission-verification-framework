@@ -14,7 +14,8 @@ module ActionTemplate
     guard = [*waits(action).map { |subject| "d#{subject.id}=0" }, "d#{id}>0", "e#{asset}>0"].join(' & ')
 
     step = AssetTemplate.action_name(action)
-    commands = [*waiting_command(action, step), "[#{step}] #{guard} -> (d#{id}'=d#{id}-1);"]
+    commands = [*waiting_command(action, step), "[#{step}] #{guard} -> (d#{id}'=d#{id}-1);",
+                *finished_command(action, step)]
 
     puts %(
 const int max_d#{id} = #{action.duration};
@@ -33,6 +34,17 @@ endmodule
 
     subjects = action.subjects.select { |subject| subject.asset == action.asset && subject.type != :leading_subject }
     "[#{step}] #{subjects.map { |subject| "d#{subject.id}>0" }.join(' | ')} -> true;" if subjects.any?
+  end
+
+  # A finished action must not block a shared step that its asset still uses:
+  # a later action of the asset runs on it, or the asset idles on it.
+  def self.finished_command(action, step)
+    return unless step.start_with?('asst')
+
+    later = action.asset.kinetic_actions.drop_while { |other| other != action }.drop(1)
+    used = later.any? { |other| AssetTemplate.action_name(other) == step } ||
+           AssetTemplate.last_action_name(action.asset.last) == step
+    "[#{step}] d#{action.id}=0 -> true;" if used
   end
 
   # A leading subject runs on its own step, so an action of another asset

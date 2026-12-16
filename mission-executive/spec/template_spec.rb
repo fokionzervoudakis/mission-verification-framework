@@ -55,6 +55,13 @@ RSpec.describe 'templates' do
     end
   end
 
+  # The commands that let a finished hover or traverse action take part in a step, by module.
+  def finished_commands(source)
+    source.scan(/^module ((?:Hover|TraversePathSegment)Action\d+)$(.*?)^endmodule/m).to_h do |name, body|
+      [name, constructs(body).grep(/\A\[\w+\] d\d+=0 -> true;\z/)]
+    end
+  end
+
   Dir["#{ROOT}/mission-executive/operations/operation_*.yaml"].each do |file|
     operation = File.basename(file, '.yaml')
 
@@ -90,6 +97,13 @@ RSpec.describe 'templates' do
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
 
       expect(waiting_commands(generated)).to eq(waiting_commands(model))
+    end
+
+    it "#{operation} finished commands are generated" do
+      model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
+      generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
+
+      expect(finished_commands(generated)).to eq(finished_commands(model))
     end
 
     it "#{operation} model has every line the templates print" do
