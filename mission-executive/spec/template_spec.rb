@@ -12,13 +12,6 @@ RSpec.describe 'templates' do
   # lidar actions that monitor a freeway section (operation_5b) get properties.
   traffic = %w[operation_5a operation_5b]
 
-  # Model conjuncts no template generates: the series 3 sensor actions.
-  ungenerated = {
-    %w[3a 3b 3c 3d] => ['d2=0'],
-    %w[3e 3f 3g 3h 3i 3j] => ['d3=0'],
-    %w[3k 3l 3m 3n 3o 3p 3q 3r] => ['d4=0']
-  }.flat_map { |ids, conjuncts| ids.map { |id| ["operation_#{id}", conjuncts] } }.to_h
-
   # The templates that print constructs for an operation.
   templates = lambda do |operation|
     names = %w[asset action property]
@@ -68,10 +61,10 @@ RSpec.describe 'templates' do
     it "#{operation} model property is generated" do
       generated = templates[operation].flat_map { |template| conjuncts(generate(template, operation)) }
 
-      expect(model_conjuncts(operation) - generated).to eq(ungenerated.fetch(operation, []))
+      expect(model_conjuncts(operation) - generated).to be_empty
     end
 
-    it "#{operation} model properties are generated whole", unless: ungenerated.include?(operation) do
+    it "#{operation} model properties are generated whole" do
       model = File.read(Dir["#{ROOT}/models/*/#{operation}.pctl"].fetch(0)).scan(/^P=\?.*$/)
       generated = templates[operation].flat_map { |template| generate(template, operation).scan(/^P=\?.*$/) }
 
