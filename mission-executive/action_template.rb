@@ -5,6 +5,7 @@ require_relative 'template_util'
 require_relative 'util'
 
 class KineticAction < Action; attr_reader :duration, :subjects end
+class SensorAction < Action; attr_reader :id, :duration end
 
 module ActionTemplate
   def self.generate(action)
@@ -47,6 +48,8 @@ if $PROGRAM_NAME == __FILE__
     puts "action modules for #{operation}..."
     puts('-' * 50)
     AssetTemplate.reset
-    ClassLoader.new(operation).assets.flat_map(&:kinetic_actions).each { |action| ActionTemplate.generate action }
+    assets = ClassLoader.new(operation).assets
+    assets.flat_map(&:kinetic_actions).each { |action| ActionTemplate.generate action }
+    assets.flat_map(&:sensor_actions).each { |action| puts "\nconst int max_d#{action.id} = #{action.duration};" }
   end
 end

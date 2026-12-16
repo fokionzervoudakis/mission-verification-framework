@@ -85,6 +85,13 @@ RSpec.describe 'templates' do
       expect(generated).to eq(model)
     end
 
+    it "#{operation} duration constants are generated" do
+      model = constructs(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0))).grep(/\Aconst int max_d\d+ /)
+      generated = constructs(generate("#{ROOT}/mission-executive/action_template.rb", operation))
+
+      expect(model - generated).to be_empty
+    end
+
     it "#{operation} waiting commands are generated" do
       model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
