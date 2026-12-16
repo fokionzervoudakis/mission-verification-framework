@@ -126,6 +126,22 @@ RSpec.describe 'templates' do
       expect(finished_commands(generated, operation)).to eq(finished_commands(model, operation))
     end
 
+    it "#{operation} sensor steps are generated" do
+      model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
+      steps = ->(name) { model[/^module #{name}$(.*?)^endmodule/m, 1].scan(/^\s*\[(\w+)\]/).flatten.uniq.sort }
+      script = <<~RUBY
+        require '#{ROOT}/mission-executive/action_template'
+        AssetTemplate.reset
+        ClassLoader.new(ARGV[0]).assets.flat_map(&:sensor_actions).each do |action|
+          puts ["\#{action.class}\#{action.id}", *ActionTemplate.sensor_steps(action).sort].join(' ')
+        end
+      RUBY
+      generated, status = Open3.capture2('ruby', '-e', script, operation)
+      expect(status).to be_success
+
+      generated.lines.map(&:split).each { |name, *generated_steps| expect(generated_steps).to eq(steps[name]) }
+    end
+
     it "#{operation} model has every line the templates print" do
       model = constructs(expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0))))
 

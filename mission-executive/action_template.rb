@@ -5,7 +5,7 @@ require_relative 'template_util'
 require_relative 'util'
 
 class KineticAction < Action; attr_reader :duration, :subjects end
-class SensorAction < Action; attr_reader :id, :duration end
+class SensorAction < Action; attr_reader :id, :duration, :subjects end
 
 module ActionTemplate
   def self.generate(action)
@@ -45,6 +45,16 @@ endmodule
     used = later.any? { |other| AssetTemplate.action_name(other) == step } ||
            AssetTemplate.last_action_name(action.asset.last) == step
     "[#{step}] d#{action.id}=0 -> true;" if used
+  end
+
+  # The asset's steps after its kinetic precondition, or all if it waits on a sensor action.
+  def self.sensor_steps(action)
+    kinetic = action.asset.kinetic_actions
+    preconditions = action.subjects.select { |subject| kinetic.include?(subject) }
+    unless preconditions.empty? || action.subjects.any?(&:is_sensor_action?)
+      kinetic = kinetic.drop(preconditions.map { |subject| kinetic.index(subject) }.max + 1)
+    end
+    kinetic.map { |other| AssetTemplate.action_name(other) }.uniq
   end
 
   # A leading subject runs on its own step, so an action of another asset
