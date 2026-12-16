@@ -48,18 +48,38 @@ RSpec.describe 'templates' do
     source.scan(/^P=\? \[ F (.*) \]$/).flatten.flat_map { |property| property.split(' & ') }
   end
 
-  # The commands that let a hover or traverse action wait, by module.
-  def waiting_commands(source)
-    source.scan(/^module ((?:Hover|TraversePathSegment)Action\d+)$(.*?)^endmodule/m).to_h do |name, body|
-      [name, constructs(body).grep(/\A\[\w+\] d\d+>0( \| d\d+>0)* -> true;\z/)]
+  # The module names of each operation's kinetic actions, read from its plan.
+  kinetic_modules = {}
+
+  define_method(:kinetic_modules) do |operation|
+    kinetic_modules[operation] ||= begin
+      script = <<~RUBY
+        require '#{ROOT}/mission-executive/action_template'
+        ClassLoader.new(ARGV[0]).assets.flat_map(&:kinetic_actions).each { |action| puts "\#{action.class}\#{action.id}" }
+      RUBY
+      names, status = Open3.capture2('ruby', '-e', script, operation)
+      expect(status).to be_success
+
+      names.split
     end
   end
 
-  # The commands that let a finished hover or traverse action take part in a step, by module.
-  def finished_commands(source)
-    source.scan(/^module ((?:Hover|TraversePathSegment)Action\d+)$(.*?)^endmodule/m).to_h do |name, body|
-      [name, constructs(body).grep(/\A\[\w+\] d\d+=0 -> true;\z/)]
+  # The commands of each kinetic action module that match a pattern, by module.
+  def kinetic_commands(source, operation, pattern)
+    kinetic_modules(operation).to_h do |name|
+      body = source[/^module #{name}$(.*?)^endmodule/m, 1]
+      [name, body && constructs(body).grep(pattern)]
     end
+  end
+
+  # The commands that let a kinetic action wait, by module.
+  def waiting_commands(source, operation)
+    kinetic_commands(source, operation, /\A\[\w+\] d\d+>0( \| d\d+>0)* -> true;\z/)
+  end
+
+  # The commands that let a finished kinetic action take part in a step, by module.
+  def finished_commands(source, operation)
+    kinetic_commands(source, operation, /\A\[\w+\] d\d+=0 -> true;\z/)
   end
 
   Dir["#{ROOT}/mission-executive/operations/operation_*.yaml"].each do |file|
@@ -96,14 +116,14 @@ RSpec.describe 'templates' do
       model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
 
-      expect(waiting_commands(generated)).to eq(waiting_commands(model))
+      expect(waiting_commands(generated, operation)).to eq(waiting_commands(model, operation))
     end
 
     it "#{operation} finished commands are generated" do
       model = expand(File.read(Dir["#{ROOT}/models/*/#{operation}.pm"].fetch(0)))
       generated = generate("#{ROOT}/mission-executive/action_template.rb", operation)
 
-      expect(finished_commands(generated)).to eq(finished_commands(model))
+      expect(finished_commands(generated, operation)).to eq(finished_commands(model, operation))
     end
 
     it "#{operation} model has every line the templates print" do
