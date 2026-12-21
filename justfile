@@ -2,6 +2,7 @@ BOLD := `printf "\033[1m"`
 RED := `printf "\033[31m"`
 RESET := `printf "\033[0m"`
 
+[private]
 default:
     @just --list
 
@@ -15,6 +16,7 @@ install: githooks
 
 # Install Git hooks
 [group('setup')]
+[private]
 githooks:
     @git config core.hooksPath hooks
 
