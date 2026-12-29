@@ -5,6 +5,7 @@ This is the repository for a project that verifies the correctness of complex *u
 Install the project.
 
 ```bash
+brew install just
 git clone git@github.com:zerdaks/uav-missions.git
 cd uav-missions/
 just install
