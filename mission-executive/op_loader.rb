@@ -1,3 +1,7 @@
+# kwalify needs the gem versions in the Gemfile.
+ENV['BUNDLE_GEMFILE'] ||= "#{__dir__}/../Gemfile"
+require 'bundler/setup'
+require 'kwalify'
 require 'yaml'
 
 require_relative 'core'
@@ -40,7 +44,9 @@ class OpLoader
   loader :concurrencies, :preconditions
 
   def initialize(operation)
-    @op_file = load_file operation
+    plan = read_file(operation)
+    validate(plan)
+    @op_file = plan.symbolize_keys!
     @actions = {}
     @concurrencies = {}
     @preconditions = {}
@@ -63,8 +69,18 @@ class OpLoader
 
   private
 
+  def read_file(file, dir = :operations)
+    YAML.safe_load_file("#{__dir__}/#{dir}/#{file}.yaml")
+  end
+
   def load_file(file, dir = :operations)
-    YAML.safe_load_file("#{__dir__}/#{dir}/#{file}.yaml").symbolize_keys!
+    read_file(file, dir).symbolize_keys!
+  end
+
+  # Rejects a plan that breaks the schema.
+  def validate(plan)
+    errors = Kwalify::Validator.new(read_file(:schema)).validate(plan)
+    raise ArgumentError, errors.join(', ') if errors.any?
   end
 
   def load_actions

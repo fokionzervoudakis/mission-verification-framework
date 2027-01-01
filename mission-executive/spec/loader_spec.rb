@@ -8,8 +8,8 @@ RSpec.describe OpLoader do
     Class.new(OpLoader) do
       private
 
-      def load_file(file, dir = :operations)
-        file.is_a?(Hash) ? file.symbolize_keys! : super
+      def read_file(file, dir = :operations)
+        file.is_a?(Hash) ? file : super
       end
     end
   end
@@ -25,6 +25,13 @@ RSpec.describe OpLoader do
     Mission.execute(loader.assets)
 
     expect(loader.unfinished).to eq([1])
+  end
+
+  it 'rejects a plan that breaks the schema' do
+    plan = { 'Action' => { 'HoverAction' => [{ 'id' => 1, 'duration' => 0 }] },
+             'Asset' => { 'Hummingbird' => [{ 'id' => 1, 'actions' => [1] }] } }
+
+    expect { plan_loader.new(plan) }.to raise_error(ArgumentError, /too small/)
   end
 
   it 'rejects an action id reused across types' do
