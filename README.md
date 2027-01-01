@@ -66,3 +66,7 @@ Execute the parser.
 ```bash
 just parse
 ```
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md).
