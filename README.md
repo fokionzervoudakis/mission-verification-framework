@@ -55,7 +55,7 @@ swipl
 ?- halt.
 ```
 
-Save the *Prolog* output to `data/prolog-output/`, and the states (`.sta`), transitions (`.tra`), labels (`.lab`) and results (`.txt`) of the *PRISM* models to `data/prism-output/`. Requires [PRISM](https://www.prismmodelchecker.org).
+Save what the ontology reasoner works out to `data/ontology-output/`, the *Prolog* output to `data/prolog-output/`, and the states (`.sta`), transitions (`.tra`), labels (`.lab`) and results (`.txt`) of the *PRISM* models to `data/prism-output/`. Requires [PRISM](https://www.prismmodelchecker.org).
 
 ```bash
 just output

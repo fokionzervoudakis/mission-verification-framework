@@ -1,0 +1,47 @@
+HighRiskAcceptabilityFactor: DomainConcept, RiskAcceptabilityFactor, Thing
+HighVulnerability: DomainConcept, Thing, Vulnerability
+HoverAction3: Action, DirectThreatAreaAction, DirectThreatAreaHoverAction, HoverAction, KineticAction, Thing, ThreatAreaAction
+  hasPrecondition: TraversePathSegmentAction1, TraversePathSegmentAction2
+  hasWaypoint: Waypoint3
+  isActionOf: Hummingbird1
+  isPreconditionTo: TraversePathSegmentAction4
+Hummingbird1: Asset, Hummingbird, LowVulnerabilityAsset, NamedAsset, Thing, ThreatenedAsset, ValidAsset
+  hasAction: HoverAction3, PhotoSurveillanceAction5, TraversePathSegmentAction1, TraversePathSegmentAction2, TraversePathSegmentAction4
+  hasRiskAcceptabilityFactor: LowRiskAcceptabilityFactor
+  hasVulnerability: LowVulnerability
+LowRiskAcceptabilityFactor: DomainConcept, RiskAcceptabilityFactor, Thing
+LowVulnerability: DomainConcept, Thing, Vulnerability
+PhotoSurveillanceAction5: Action, PhotoSurveillanceAction, SensorAction, Thing
+  hasPrecondition: TraversePathSegmentAction1, TraversePathSegmentAction2
+  hasSibling: HoverAction3, TraversePathSegmentAction4
+  isActionOf: Hummingbird1
+ThreatArea1: Area, Thing, ThreatArea
+  hasWaypoint: Waypoint3
+TraversePathSegmentAction1: Action, KineticAction, Thing, TraversePathSegmentAction
+  hasEndpoint: Waypoint2
+  hasStartPoint: Waypoint1
+  hasWaypoint: Waypoint1, Waypoint2
+  isActionOf: Hummingbird1
+  isPreconditionTo: HoverAction3, PhotoSurveillanceAction5, TraversePathSegmentAction2, TraversePathSegmentAction4
+TraversePathSegmentAction2: Action, DirectThreatAreaAction, DirectThreatAreaTPSA, KineticAction, Thing, ThreatAreaAction, TraversePathSegmentAction
+  hasEndpoint: Waypoint3
+  hasPrecondition: TraversePathSegmentAction1
+  hasStartPoint: Waypoint2
+  hasWaypoint: Waypoint2, Waypoint3
+  invades: ThreatArea1
+  isActionOf: Hummingbird1
+  isPreconditionTo: HoverAction3, PhotoSurveillanceAction5, TraversePathSegmentAction4
+TraversePathSegmentAction4: Action, KineticAction, Thing, ThreatAreaAction, TraversePathSegmentAction
+  hasEndpoint: Waypoint4
+  hasPrecondition: HoverAction3, TraversePathSegmentAction1, TraversePathSegmentAction2
+  hasStartPoint: Waypoint3
+  hasWaypoint: Waypoint3, Waypoint4
+  isActionOf: Hummingbird1
+Waypoint1: Thing, Waypoint
+  isWaypointOf: TraversePathSegmentAction1
+Waypoint2: Thing, Waypoint
+  isWaypointOf: TraversePathSegmentAction1, TraversePathSegmentAction2
+Waypoint3: Thing, ThreatAreaWaypoint, Waypoint
+  isWaypointOf: HoverAction3, ThreatArea1, TraversePathSegmentAction2, TraversePathSegmentAction4
+Waypoint4: Thing, Waypoint
+  isWaypointOf: TraversePathSegmentAction4

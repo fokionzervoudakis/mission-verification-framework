@@ -1,0 +1,45 @@
+FreewaySection1: FreewaySection, LowSpeedFreewaySection, Road, Thing
+  hasLaneClassification: _TwoLaneClassification
+  hasRampFrequency: _HighRampFrequency
+  hasWaypoint: Waypoint1
+FreewaySection2: FreewaySection, HighSpeedFreewaySection, Road, Thing
+  hasLaneClassification: _ThreeLaneClassification
+  hasRampFrequency: _LowRampFrequency
+  hasWaypoint: Waypoint2
+HighIntervalCalibrationFactor: DomainConcept, IntervalCalibrationFactor, Thing
+HoverAction1: Action, HoverAction, KineticAction, Thing
+  hasWaypoint: Waypoint1
+  isActionOf: Hummingbird1
+  isPreconditionTo: HoverAction3, TraversePathSegmentAction2
+HoverAction3: Action, HoverAction, KineticAction, Thing
+  hasPrecondition: HoverAction1, TraversePathSegmentAction2
+  hasWaypoint: Waypoint2
+  isActionOf: Hummingbird1
+Hummingbird1: Asset, Hummingbird, NamedAsset, Thing
+  hasAction: HoverAction1, HoverAction3, LidarAction4, LidarAction5, TraversePathSegmentAction2
+LidarAction4: Action, LidarAction, LowSpeedLidarAction, SensorAction, Thing
+  hasIntervalCalibrationFactor: LowIntervalCalibrationFactor
+  isActionOf: Hummingbird1
+  isConcurrentWith: HoverAction1
+  monitors: FreewaySection1
+LidarAction5: Action, HighSpeedLidarAction, LidarAction, SensorAction, Thing
+  hasIntervalCalibrationFactor: HighIntervalCalibrationFactor
+  isActionOf: Hummingbird1
+  isConcurrentWith: HoverAction3
+  monitors: FreewaySection2
+LowIntervalCalibrationFactor: DomainConcept, IntervalCalibrationFactor, Thing
+TraversePathSegmentAction2: Action, KineticAction, Thing, TraversePathSegmentAction
+  hasEndpoint: Waypoint2
+  hasPrecondition: HoverAction1
+  hasStartPoint: Waypoint1
+  hasWaypoint: Waypoint1, Waypoint2
+  isActionOf: Hummingbird1
+  isPreconditionTo: HoverAction3
+Waypoint1: Thing, Waypoint
+  isWaypointOf: FreewaySection1, HoverAction1, TraversePathSegmentAction2
+Waypoint2: Thing, Waypoint
+  isWaypointOf: FreewaySection2, HoverAction3, TraversePathSegmentAction2
+_HighRampFrequency: HighRampFrequency, RampFrequency, Thing, ValuePartition
+_LowRampFrequency: LowRampFrequency, RampFrequency, Thing, ValuePartition
+_ThreeLaneClassification: LaneClassification, Thing, ThreeLaneClassification, ValuePartition
+_TwoLaneClassification: LaneClassification, Thing, TwoLaneClassification, ValuePartition
