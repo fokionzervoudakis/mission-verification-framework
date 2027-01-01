@@ -1,0 +1,11 @@
+P=? [ F d3=0 ]:
+Result
+1
+
+P=? [ F nse4&spd1=0&!mod(d1, ci4)=0 ]:
+Result
+0.62509831129
+
+P=? [ F nse5&spd2=0&!mod(d3, ci5)=0 ]:
+Result
+0.65073812473

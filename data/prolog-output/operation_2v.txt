@@ -1,0 +1,125 @@
+
+operation_2v
+
+Warning: hover_action_1 is not a default
+Warning: hover_action_2 is not a default
+Warning: hover_action_3 is not a default
+Warning: hover_action_4 is not a default
+Warning: hover_action_5 is not a default
+Warning: hover_action_6 is not a default
+
+Warning: hover_action_1 is not a default singleton
+Warning: hover_action_2 is not a default singleton
+Warning: hover_action_3 is not a default singleton
+Warning: hover_action_4 is not a default singleton
+Warning: hover_action_5 is not a default singleton
+Warning: hover_action_6 is not a default singleton
+
+Warning: hover_action_1 is not a default terminal
+Warning: hover_action_2 is not a default terminal
+Warning: hover_action_3 is not a default terminal
+Warning: hover_action_4 is not a default terminal
+Warning: hover_action_5 is not a default terminal
+Warning: hover_action_6 is not a default terminal
+
+Warning: hover_action_1 is not a subject precondition
+Warning: hover_action_2 is not a subject precondition
+Success: hover_action_3 is a subject precondition
+Warning: hover_action_4 is not a subject precondition
+Warning: hover_action_5 is not a subject precondition
+Warning: hover_action_6 is not a subject precondition
+
+Success: hover_action_1 is an observer precondition
+Warning: hover_action_2 is not an observer precondition
+Success: hover_action_3 is an observer precondition
+Warning: hover_action_4 is not an observer precondition
+Warning: hover_action_5 is not an observer precondition
+Warning: hover_action_6 is not an observer precondition
+
+Warning: hover_action_1 is not a constrained subject
+Warning: hover_action_2 is not a constrained subject
+Warning: hover_action_3 is not a constrained subject
+Success: hover_action_4 is a constrained subject
+Warning: hover_action_5 is not a constrained subject
+Warning: hover_action_6 is not a constrained subject
+
+Warning: hover_action_1 is not a leading subject
+Warning: hover_action_2 is not a leading subject
+Warning: hover_action_3 is not a leading subject
+Warning: hover_action_4 is not a leading subject
+Warning: hover_action_5 is not a leading subject
+Warning: hover_action_6 is not a leading subject
+
+Warning: hover_action_1 is not a singleton subject
+Warning: hover_action_2 is not a singleton subject
+Warning: hover_action_3 is not a singleton subject
+Warning: hover_action_4 is not a singleton subject
+Warning: hover_action_5 is not a singleton subject
+Success: hover_action_6 is a singleton subject
+
+Warning: hover_action_1 is not a terminal subject
+Warning: hover_action_2 is not a terminal subject
+Warning: hover_action_3 is not a terminal subject
+Warning: hover_action_4 is not a terminal subject
+Warning: hover_action_5 is not a terminal subject
+Warning: hover_action_6 is not a terminal subject
+
+Warning: hover_action_1 is not a default observer
+Success: hover_action_2 is a default observer
+Warning: hover_action_3 is not a default observer
+Success: hover_action_4 is a default observer
+Warning: hover_action_5 is not a default observer
+Warning: hover_action_6 is not a default observer
+
+Warning: hover_action_1 is not a terminal observer
+Success: hover_action_2 is a terminal observer
+Warning: hover_action_3 is not a terminal observer
+Warning: hover_action_4 is not a terminal observer
+Warning: hover_action_5 is not a terminal observer
+Warning: hover_action_6 is not a terminal observer
+
+Warning: hover_action_1 is not a terminal constrained observer
+Success: hover_action_2 is a terminal constrained observer
+Warning: hover_action_3 is not a terminal constrained observer
+Warning: hover_action_4 is not a terminal constrained observer
+Warning: hover_action_5 is not a terminal constrained observer
+Warning: hover_action_6 is not a terminal constrained observer
+
+Warning: hover_action_1 is not an observer and constrained subject
+Warning: hover_action_2 is not an observer and constrained subject
+Warning: hover_action_3 is not an observer and constrained subject
+Success: hover_action_4 is an observer and constrained subject
+Warning: hover_action_5 is not an observer and constrained subject
+Warning: hover_action_6 is not an observer and constrained subject
+
+Warning: hover_action_1 is not an observer and singleton subject
+Warning: hover_action_2 is not an observer and singleton subject
+Warning: hover_action_3 is not an observer and singleton subject
+Warning: hover_action_4 is not an observer and singleton subject
+Warning: hover_action_5 is not an observer and singleton subject
+Warning: hover_action_6 is not an observer and singleton subject
+
+Warning: hover_action_1 is not an observer and terminal subject
+Warning: hover_action_2 is not an observer and terminal subject
+Warning: hover_action_3 is not an observer and terminal subject
+Warning: hover_action_4 is not an observer and terminal subject
+Warning: hover_action_5 is not an observer and terminal subject
+Warning: hover_action_6 is not an observer and terminal subject
+
+Warning: hover_action_1 is not a subject constraint
+Warning: hover_action_2 is not a subject constraint
+Warning: hover_action_3 is not a subject constraint
+Warning: hover_action_4 is not a subject constraint
+Success: hover_action_5 is a subject constraint
+Warning: hover_action_6 is not a subject constraint
+
+Warning: hover_action_1 is not a terminal subject constraint
+Warning: hover_action_2 is not a terminal subject constraint
+Warning: hover_action_3 is not a terminal subject constraint
+Warning: hover_action_4 is not a terminal subject constraint
+Success: hover_action_5 is a terminal subject constraint
+Warning: hover_action_6 is not a terminal subject constraint
+
+Success: hummingbird_1 is a primary asset
+Warning: hummingbird_2 is not a primary asset
+Warning: hummingbird_3 is not a primary asset

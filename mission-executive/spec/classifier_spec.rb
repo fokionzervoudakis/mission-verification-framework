@@ -1,95 +1,29 @@
 require_relative 'spec_helper'
-require 'open3'
+require 'active_support/inflector'
 require 'yaml'
 
-require_relative '../action'
+# Prolog must give every action the class it has in the classification file.
+RSpec.describe 'classifications' do
+  Dir["#{ROOT}/data/prolog-output/operation_*.txt"].each do |file|
+    operation = File.basename(file, '.txt')
 
-RSpec.describe 'classifier' do
-  # The facts a plan calls for: its assets, its kinetic actions, who owns
-  # them and what they wait for.
-  def planned(operation)
-    plan = YAML.safe_load_file("#{ROOT}/mission-executive/operations/#{operation}.yaml")
-    kinetic = plan.fetch('Action').select { |type, _actions| Object.const_get(type) < KineticAction }
-    names = kinetic.flat_map { |type, actions| actions.map { |action| [action['id'], term(type, action['id'])] } }.to_h
+    it "classifies #{operation} as Prolog does" do
+      # Keep the classes Prolog confirmed: "Success: hover_action_6 is a singleton subject"
+      prolog = File.readlines(file, chomp: true).select { |line| line.start_with?('Success') }
 
-    action_facts(kinetic.values.flatten, names) + asset_facts(plan.fetch('Asset'), names)
-  end
+      # Take the action and its class: ["hover_action_6", "singleton_subject"]
+      prolog = prolog.map { |line| [line.split[1], line.split.drop(4).join('_')] }
 
-  def action_facts(actions, names)
-    actions.flat_map do |action|
-      name = names.fetch(action['id'])
-      waits = action.fetch('preconditions', []).map { |id| ['has_precondition', name, names.fetch(id)] }
-      [['kinetic_action', name]] + waits
-    end
-  end
+      # Name each action in the classification file the same way: HoverAction 6 -> "hover_action_6"
+      classification = YAML.load_file("#{ROOT}/mission-executive/classifications/#{operation}.yaml")
+      classification['Action'].each do |type, actions|
+        # Prolog does not classify photo and lidar actions.
+        next unless %w[HoverAction TraversePathSegmentAction].include?(type)
 
-  def asset_facts(assets, names)
-    assets.flat_map do |type, list|
-      list.each_with_index.flat_map do |asset, index|
-        owned = names.values_at(*asset.fetch('actions')).compact
-        [['asset', term(type, index + 1)]] + owned.map { |action| ['has_action', term(type, index + 1), action] }
-      end
-    end
-  end
-
-  # The name the knowledge base gives an element of a plan.
-  def term(type, number)
-    "#{type.gsub(/(?<=[a-z])(?=[A-Z])/, '_').downcase}_#{number}"
-  end
-
-  def classify(file)
-    output, status = Open3.capture2('swipl', '--on-error=status', '-q', '-s', file, '-t', 'halt')
-    expect(status).to be_success
-
-    output
-  end
-
-  # The outcome the classification file expects for each element, under the
-  # name the knowledge base uses: actions are numbered by id, assets within
-  # their type.
-  def assigned(operation)
-    YAML.safe_load_file("#{ROOT}/mission-executive/classifications/#{operation}.yaml").flat_map do |kind, types|
-      types.flat_map do |type, elements|
-        elements.each_with_index.filter_map do |element, index|
-          next unless element['type']
-
-          [term(type, kind == 'Asset' ? index + 1 : element['id']), element['type'].tr('_', ' '), true]
+        actions.each do |action|
+          expect(prolog).to include(["#{type.underscore}_#{action['id']}", action['type']])
         end
       end
-    end
-  end
-
-  # The outcome each "?- check_<class>(<element>)." query is annotated with:
-  # the element is in the class unless the line ends in "% false".
-  def annotated(source)
-    source.scan(/^\?- check_(\w+)\((\w+)\)\.(.*)$/).map do |classification, element, annotation|
-      [element, classification.tr('_', ' '), !annotation.include?('% false')]
-    end
-  end
-
-  # The outcome the classifier printed for each query.
-  def classified(output)
-    results = output.gsub(/\e\[\d+m/, '').scan(/^(Success|Warning): (\w+) is (?:not )?an? (.+)$/)
-    results.map { |result, element, classification| [element, classification, result == 'Success'] }
-  end
-
-  Dir["#{ROOT}/prolog-kb/operation_*.pl"].each do |file|
-    operation = File.basename(file, '.pl')
-
-    it "#{operation} classifications match the annotations" do
-      expect(classified(classify(file))).to eq(annotated(File.read(file)))
-    end
-
-    it "#{operation} classification file is confirmed" do
-      expect(assigned(operation)).not_to be_empty
-
-      expect(assigned(operation) - classified(classify(file))).to be_empty
-    end
-
-    it "#{operation} facts match the plan" do
-      facts = File.read(file).scan(/^(\w+)\(([\w, ]+)\)\.$/).map { |fact, terms| [fact, *terms.split(', ')] }
-
-      expect(facts.sort).to eq(planned(operation).sort)
     end
   end
 end

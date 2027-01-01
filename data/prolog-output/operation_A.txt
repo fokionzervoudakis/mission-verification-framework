@@ -1,0 +1,90 @@
+
+operation_A
+
+Warning: traverse_path_segment_action_1 is not a default
+Warning: traverse_path_segment_action_2 is not a default
+Warning: traverse_path_segment_action_3 is not a default
+Warning: traverse_path_segment_action_4 is not a default
+
+Warning: traverse_path_segment_action_1 is not a default singleton
+Warning: traverse_path_segment_action_2 is not a default singleton
+Warning: traverse_path_segment_action_3 is not a default singleton
+Warning: traverse_path_segment_action_4 is not a default singleton
+
+Warning: traverse_path_segment_action_1 is not a default terminal
+Warning: traverse_path_segment_action_2 is not a default terminal
+Warning: traverse_path_segment_action_3 is not a default terminal
+Warning: traverse_path_segment_action_4 is not a default terminal
+
+Warning: traverse_path_segment_action_1 is not a subject precondition
+Warning: traverse_path_segment_action_2 is not a subject precondition
+Warning: traverse_path_segment_action_3 is not a subject precondition
+Warning: traverse_path_segment_action_4 is not a subject precondition
+
+Success: traverse_path_segment_action_1 is an observer precondition
+Warning: traverse_path_segment_action_2 is not an observer precondition
+Warning: traverse_path_segment_action_3 is not an observer precondition
+Warning: traverse_path_segment_action_4 is not an observer precondition
+
+Warning: traverse_path_segment_action_1 is not a constrained subject
+Warning: traverse_path_segment_action_2 is not a constrained subject
+Success: traverse_path_segment_action_3 is a constrained subject
+Warning: traverse_path_segment_action_4 is not a constrained subject
+
+Warning: traverse_path_segment_action_1 is not a leading subject
+Warning: traverse_path_segment_action_2 is not a leading subject
+Warning: traverse_path_segment_action_3 is not a leading subject
+Warning: traverse_path_segment_action_4 is not a leading subject
+
+Warning: traverse_path_segment_action_1 is not a singleton subject
+Warning: traverse_path_segment_action_2 is not a singleton subject
+Warning: traverse_path_segment_action_3 is not a singleton subject
+Warning: traverse_path_segment_action_4 is not a singleton subject
+
+Warning: traverse_path_segment_action_1 is not a terminal subject
+Warning: traverse_path_segment_action_2 is not a terminal subject
+Warning: traverse_path_segment_action_3 is not a terminal subject
+Warning: traverse_path_segment_action_4 is not a terminal subject
+
+Warning: traverse_path_segment_action_1 is not a default observer
+Success: traverse_path_segment_action_2 is a default observer
+Warning: traverse_path_segment_action_3 is not a default observer
+Warning: traverse_path_segment_action_4 is not a default observer
+
+Warning: traverse_path_segment_action_1 is not a terminal observer
+Success: traverse_path_segment_action_2 is a terminal observer
+Warning: traverse_path_segment_action_3 is not a terminal observer
+Warning: traverse_path_segment_action_4 is not a terminal observer
+
+Warning: traverse_path_segment_action_1 is not a terminal constrained observer
+Success: traverse_path_segment_action_2 is a terminal constrained observer
+Warning: traverse_path_segment_action_3 is not a terminal constrained observer
+Warning: traverse_path_segment_action_4 is not a terminal constrained observer
+
+Warning: traverse_path_segment_action_1 is not an observer and constrained subject
+Warning: traverse_path_segment_action_2 is not an observer and constrained subject
+Warning: traverse_path_segment_action_3 is not an observer and constrained subject
+Warning: traverse_path_segment_action_4 is not an observer and constrained subject
+
+Warning: traverse_path_segment_action_1 is not an observer and singleton subject
+Warning: traverse_path_segment_action_2 is not an observer and singleton subject
+Warning: traverse_path_segment_action_3 is not an observer and singleton subject
+Warning: traverse_path_segment_action_4 is not an observer and singleton subject
+
+Warning: traverse_path_segment_action_1 is not an observer and terminal subject
+Warning: traverse_path_segment_action_2 is not an observer and terminal subject
+Warning: traverse_path_segment_action_3 is not an observer and terminal subject
+Warning: traverse_path_segment_action_4 is not an observer and terminal subject
+
+Warning: traverse_path_segment_action_1 is not a subject constraint
+Warning: traverse_path_segment_action_2 is not a subject constraint
+Warning: traverse_path_segment_action_3 is not a subject constraint
+Success: traverse_path_segment_action_4 is a subject constraint
+
+Warning: traverse_path_segment_action_1 is not a terminal subject constraint
+Warning: traverse_path_segment_action_2 is not a terminal subject constraint
+Warning: traverse_path_segment_action_3 is not a terminal subject constraint
+Success: traverse_path_segment_action_4 is a terminal subject constraint
+
+Success: hummingbird_1 is a primary asset
+Warning: hummingbird_2 is not a primary asset

@@ -51,7 +51,7 @@ lint:
     echo "{{RED}}{{BOLD}}Linting sources...{{RESET}}"
     bundle exec rubocop
 
-# Run all tasks
+# Validate, execute, generate, classify and parse
 [group('dev')]
 run: validate execute generate classify parse
 
@@ -77,28 +77,38 @@ classify:
     cd prolog-kb/ && \
         find . -name 'operation_*' | sort | xargs -I {} swipl --on-error=status -q -s {} -t halt
 
-# PRISM must be installed in ~/prism
-# Verify the PRISM models
-[group('prism')]
-verify:
-    echo "{{RED}}{{BOLD}}Verifying the PRISM models...{{RESET}}"
-    cd scripts/ && PRISM=~/prism/bin/prism ./model_results.rb
-
-# PRISM must be installed in ~/prism
-# Export the states and transitions of the PRISM models
-[group('prism')]
-states:
-    echo "{{RED}}{{BOLD}}Exporting model states and transitions...{{RESET}}"
-    mkdir -p data/model-states
-    for model in models/*/*.pm; do \
-        name=$(basename $model .pm); \
-        ~/prism/bin/prism $model \
-            -exportstates data/model-states/$name.sta \
-            -exporttrans data/model-states/$name.tra > /dev/null || exit 1; \
-    done
-
 # Execute the parser
 [group('dev')]
 parse:
     echo "{{RED}}{{BOLD}}Parsing plans and models...{{RESET}}"
     cd parser/ && ./parser.rb && ./metrics.rb
+
+# Save the Prolog output without its colours
+[private]
+prolog-output:
+    echo "{{RED}}{{BOLD}}Saving the Prolog output...{{RESET}}"
+    mkdir -p data/prolog-output
+    cd prolog-kb/ && for file in operation_*.pl; do \
+        output=../data/prolog-output/$(basename $file .pl).txt; \
+        swipl --on-error=status -q -s $file -t halt > $output || exit 1; \
+        sed -i '' "s/$(printf '\033')\[[0-9]*m//g" $output; \
+    done
+
+# Save the states, transitions, labels and results of the PRISM models
+[private]
+prism-output:
+    echo "{{RED}}{{BOLD}}Saving the PRISM output...{{RESET}}"
+    mkdir -p data/prism-output
+    for model in models/*/*.pm; do \
+        name=$(basename $model .pm); \
+        ~/prism/bin/prism $model ${model%.pm}.pctl \
+            -exportstates data/prism-output/$name.sta \
+            -exporttrans data/prism-output/$name.tra \
+            -exportlabels data/prism-output/$name.lab \
+            -exportresults data/prism-output/$name.txt > /dev/null || exit 1; \
+    done
+
+# PRISM must be installed in ~/prism
+# Save the Prolog and PRISM output that the tests read
+[group('dev')]
+output: prolog-output prism-output

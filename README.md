@@ -55,16 +55,10 @@ swipl
 ?- halt.
 ```
 
-Verify the *PRISM* models. Requires [PRISM](https://www.prismmodelchecker.org).
+Save the *Prolog* output to `data/prolog-output/`, and the states (`.sta`), transitions (`.tra`), labels (`.lab`) and results (`.txt`) of the *PRISM* models to `data/prism-output/`. Requires [PRISM](https://www.prismmodelchecker.org).
 
 ```bash
-just verify
-```
-
-Export the states (`.sta`) and transitions (`.tra`) of the *PRISM* models to `data/model-states/`. Requires [PRISM](https://www.prismmodelchecker.org).
-
-```bash
-just states
+just output
 ```
 
 Execute the parser.

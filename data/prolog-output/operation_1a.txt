@@ -1,0 +1,38 @@
+
+operation_1a
+
+Warning: hover_action_1 is not a default
+
+Success: hover_action_1 is a default singleton
+
+Warning: hover_action_1 is not a default terminal
+
+Warning: hover_action_1 is not a subject precondition
+
+Warning: hover_action_1 is not an observer precondition
+
+Warning: hover_action_1 is not a constrained subject
+
+Warning: hover_action_1 is not a leading subject
+
+Warning: hover_action_1 is not a singleton subject
+
+Warning: hover_action_1 is not a terminal subject
+
+Warning: hover_action_1 is not a default observer
+
+Warning: hover_action_1 is not a terminal observer
+
+Warning: hover_action_1 is not a terminal constrained observer
+
+Warning: hover_action_1 is not an observer and constrained subject
+
+Warning: hover_action_1 is not an observer and singleton subject
+
+Warning: hover_action_1 is not an observer and terminal subject
+
+Warning: hover_action_1 is not a subject constraint
+
+Warning: hover_action_1 is not a terminal subject constraint
+
+Warning: ardrone_1 is not a primary asset

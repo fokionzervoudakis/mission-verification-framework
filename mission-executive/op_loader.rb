@@ -53,6 +53,14 @@ class OpLoader
     @actions.select { |_id, action| action.is_a?(Action) && !action.completed? }.keys
   end
 
+  # The endurance of each asset and the duration of each action left, under
+  # the names the models use, such as { "e1" => 0, "d1" => 0, "d2" => 1 }.
+  def time_left
+    actions = @actions.select { |_id, action| action.is_a?(Action) }
+    @assets.to_h { |id, asset| ["e#{id}", asset.endurance] }
+           .merge(actions.to_h { |id, action| ["d#{id}", action.duration] })
+  end
+
   private
 
   def load_file(file, dir = :operations)

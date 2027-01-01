@@ -10,6 +10,8 @@ class Action
 
   public :notify
 
+  attr_reader :duration
+
   def initialize(id, duration)
     super()
     @id = id.to_s
