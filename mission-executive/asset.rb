@@ -49,8 +49,10 @@ class Asset
     @actions.delete_if(&:completed?)
   end
 
+  # An asset stops flying once its kinetic actions are over, even if a sensor
+  # action has time left.
   def completed?
-    @endurance.zero? || @actions.empty?
+    @endurance.zero? || @actions.all?(SensorAction)
   end
 end
 
