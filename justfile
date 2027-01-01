@@ -111,6 +111,6 @@ prism-output:
     done
 
 # PRISM must be installed in ~/prism
-# Save the Prolog and PRISM output that the tests read
+# Save the Prolog and PRISM output, then run the tests that read it
 [group('dev')]
-output: prolog-output prism-output
+output: prolog-output prism-output test

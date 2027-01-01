@@ -32,7 +32,7 @@ Execute all mission plans.
 just execute
 ```
 
-Lint sources and test the mission executive.
+Lint sources and run the tests.
 
 ```bash
 just lint test
