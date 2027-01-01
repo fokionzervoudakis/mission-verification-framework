@@ -4,8 +4,16 @@ require_relative 'asset_template'
 require_relative 'template_util'
 require_relative 'util'
 
+class Asset; attr_accessor :vulnerability end
 class KineticAction < Action; attr_reader :duration, :subjects end
 class SensorAction < Action; attr_reader :id, :duration, :subjects end
+
+class ActionLoader < ClassLoader
+  def initialize(operation)
+    super
+    load(:assets, :vulnerability)
+  end
+end
 
 module ActionTemplate
   def self.generate(action)
@@ -25,6 +33,42 @@ module #{action.class}#{id}
   #{commands.join("\n#{"\s" * 2}")}
 endmodule
 )
+  end
+
+  # A photo action runs on every step its asset takes after its precondition.
+  # The asset's survivability constructs read whether it is running.
+  def self.generate_photo(action)
+    id = action.id
+    guard = [*action.subjects.map { |subject| "d#{subject.id}=0" }, "d#{id}>0", "e#{action.asset.id}>0"].join(' & ')
+    running = !action.asset.vulnerability.nil?
+    waiting = photo_waiting_guard(action)
+
+    commands = sensor_steps(action).flat_map do |step|
+      [*("[#{step}] #{waiting} -> true;" if waiting),
+       "[#{step}] #{guard} -> (d#{id}'=d#{id}-1)#{"&(r#{id}'=true)" if running};",
+       "[#{step}] d#{id}=0 -> #{running ? "(r#{id}'=false)" : 'true'};"]
+    end
+    commands.unshift("r#{id} : bool init false;") if running
+
+    puts %(
+const int max_d#{id} = #{action.duration};
+
+module #{action.class}#{id}
+  d#{id} : [0..max_d#{id}] init max_d#{id};
+  #{commands.join("\n#{"\s" * 2}")}
+endmodule
+)
+  end
+
+  # A photo action must let a step run while it waits, if the step can run
+  # before its preconditions are over.
+  def self.photo_waiting_guard(action)
+    steps = sensor_steps(action)
+    return unless action.subjects.any? do |subject|
+      subject.is_sensor_action? || steps.include?(AssetTemplate.action_name(subject))
+    end
+
+    action.subjects.map { |subject| "d#{subject.id}>0" }.join(' | ')
   end
 
   # A shared step must be able to run while the action waits for its own asset.
@@ -70,8 +114,8 @@ if $PROGRAM_NAME == __FILE__
     puts "action modules for #{operation}..."
     puts('-' * 50)
     AssetTemplate.reset
-    assets = ClassLoader.new(operation).assets
+    assets = ActionLoader.new(operation).assets
     assets.flat_map(&:kinetic_actions).each { |action| ActionTemplate.generate action }
-    assets.flat_map(&:sensor_actions).each { |action| puts "\nconst int max_d#{action.id} = #{action.duration};" }
+    assets.flat_map(&:sensor_actions).each { |action| ActionTemplate.generate_photo action }
   end
 end
