@@ -44,6 +44,8 @@ generate:
 test:
     echo "{{RED}}{{BOLD}}Running tests...{{RESET}}"
     bundle exec rspec mission-executive/spec
+    swipl --on-error=status -q -g run_tests -t halt prolog-kb/classification_test.pl
+    swipl --on-error=status -q -g run_tests -t halt prolog-kb/validation_test.pl
 
 # Lint sources
 [group('dev')]
