@@ -31,6 +31,6 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 
 ## Accepted differences
 
-- **Token figures.** The thesis reports token ratios of 4.490 for all plans and 5.992 for tactical plans; the repository gives 4.271 and 5.636.
+- **Token figures.** The thesis reports token ratios of 4.490 for all plans and 5.992 for tactical plans; the repository gives 4.274 and 5.670.
 - **Marked plans.** The thesis counts 18 plans seeded with errors; 19 now carry a "point of failure" comment.
 - **Appendix listings.** The appendices are a snapshot; the schema, the `operation_2u` model and the Ruby code have moved on.

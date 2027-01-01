@@ -88,11 +88,11 @@ module SensorActionCounter1
 
     sad1 : [0..tkad1] init 0; // sensor action duration
 
-    [actn3]  actn3_tai &  r5 & sad1<tkad1 -> (sad1'=sad1+1);
-    [actn3] !actn3_tai | !r5              -> true;
+    [actn3]  actn3_tai &  (r5) & sad1<tkad1 -> (sad1'=sad1+1);
+    [actn3] !actn3_tai | !(r5)            -> true;
 
-    [actn4]  actn4_tai &  r5 & sad1<tkad1 -> (sad1'=sad1+1);
-    [actn4] !actn4_tai | !r5              -> true;
+    [actn4]  actn4_tai &  (r5) & sad1<tkad1 -> (sad1'=sad1+1);
+    [actn4] !actn4_tai | !(r5)            -> true;
 
 endmodule
 

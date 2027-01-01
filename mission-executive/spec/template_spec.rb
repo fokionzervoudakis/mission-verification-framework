@@ -5,10 +5,10 @@ require_relative 'prism_source'
 RSpec.describe 'templates' do
   include PrismSource
 
-  # The sorted lines of code, without comments, spaces, brackets and the
-  # headings the templates print.
+  # The sorted lines of code, without comments, spaces and the headings
+  # the templates print.
   def code(source)
-    lines = source.lines.map { |line| line.strip.split('//').first.to_s.delete(' ()') }
+    lines = source.lines.map { |line| line.strip.split('//').first.to_s.delete(' ') }
     lines.reject { |line| line.empty? || line.start_with?('==', '--') || line.end_with?('...') }.sort
   end
 
