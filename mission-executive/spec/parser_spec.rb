@@ -1,9 +1,9 @@
 require_relative 'spec_helper'
 require 'tempfile'
 
-# The saved metrics must be what the parser counts now.
+# The parser must calculate the right metrics: the same as the saved ones.
 RSpec.describe 'parser' do
-  it 'matches the saved metrics' do
+  it 'calculates the right metrics' do
     Tempfile.create('mission-metrics') do |file|
       expect(system("#{ROOT}/parser/metrics.rb", file.path)).to be(true)
 

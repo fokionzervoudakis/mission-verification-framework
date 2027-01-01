@@ -1,7 +1,7 @@
 require_relative 'spec_helper'
 require_relative 'prism_source'
 
-# The generator must print the same code as the models and their properties.
+# The generator must print the right code: the same as the models and their properties.
 RSpec.describe 'templates' do
   include PrismSource
 

@@ -1,7 +1,7 @@
 require_relative 'spec_helper'
 require_relative '../mission'
 
-# A mission must end with the same endurance and durations left in the executive as in PRISM.
+# The executive must run missions correctly: with the same endurance and durations left at the end as in PRISM.
 RSpec.describe 'missions' do
   Dir["#{ROOT}/mission-executive/operations/operation_*.yaml"].each do |file|
     operation = File.basename(file, '.yaml')
