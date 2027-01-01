@@ -26,6 +26,7 @@ No commit changes a PRISM result. Mission A still succeeds with probability 0.29
 | `coordinates` key counted as a token | `9b1eb3f` | No, changes Table 6.1 | Yes |
 | Comment markers not counted as tokens | `5f354d2` | In intent (section 6.2.1), not in the figures | Yes |
 | Lidar template generates the `operation_5a` and `operation_5b` lidar and freeway-section constructs | `a46e779` | Yes (Listings 4.31 and 4.32, Appendix F.98) | Yes |
+| Templates generate every model and property in full | `d7776c6` to `b200e98`, `287e16e` | Yes (section 5.4); the thesis lists no template for the hover, traverse and photo action modules | Yes |
 | Threat area comments corrected in `operation_4b` to `operation_4f` | `3fd5820` | Yes; the thesis listings have the slip | Yes, minor |
 
 ## Accepted differences
