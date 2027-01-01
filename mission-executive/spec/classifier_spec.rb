@@ -4,12 +4,13 @@ require 'yaml'
 
 # Prolog must give every action the class it has in the classification file.
 RSpec.describe 'classifications' do
-  Dir["#{ROOT}/data/prolog-output/operation_*.txt"].each do |file|
-    operation = File.basename(file, '.txt')
+  Dir["#{ROOT}/prolog-kb/operation_*.pl"].each do |file|
+    operation = File.basename(file, '.pl')
 
     it "classifies #{operation} as Prolog does" do
       # Keep the classes Prolog confirmed: "Success: hover_action_6 is a singleton subject"
-      prolog = File.readlines(file, chomp: true).select { |line| line.start_with?('Success') }
+      output = File.readlines("#{ROOT}/data/prolog-output/#{operation}.txt", chomp: true)
+      prolog = output.select { |line| line.start_with?('Success') }
 
       # Take the action and its class: ["hover_action_6", "singleton_subject"]
       prolog = prolog.map { |line| [line.split[1], line.split.drop(4).join('_')] }
