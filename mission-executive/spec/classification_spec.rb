@@ -2,7 +2,7 @@ require_relative 'spec_helper'
 require 'active_support/inflector'
 require 'yaml'
 
-# The actions must have the right classes: the same as Prolog gives them.
+# The actions and assets must have the right classes: the same as Prolog gives them.
 RSpec.describe 'classifications' do
   Dir["#{ROOT}/prolog-kb/operation_*.pl"].each do |file|
     operation = File.basename(file, '.pl')
@@ -23,6 +23,13 @@ RSpec.describe 'classifications' do
 
         actions.each do |action|
           expect(prolog).to include(["#{type.underscore}_#{action['id']}", action['type']])
+        end
+      end
+
+      # Name each primary asset the same way: ARDrone 1 -> "ardrone_1"
+      classification.fetch('Asset', {}).each do |type, assets|
+        assets.select { |asset| asset['type'] }.each do |asset|
+          expect(prolog).to include(["#{type.downcase}_#{asset['id']}", asset['type']])
         end
       end
     end
