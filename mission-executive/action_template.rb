@@ -113,8 +113,7 @@ if $PROGRAM_NAME == __FILE__
     puts('=' * 50)
     puts "action modules for #{operation}..."
     puts('-' * 50)
-    AssetTemplate.reset
-    assets = ActionLoader.new(operation).assets
+    assets = AssetTemplate.load_plan(ActionLoader, operation).assets
     assets.flat_map(&:kinetic_actions).each { |action| ActionTemplate.generate action }
     assets.flat_map(&:sensor_actions).each { |action| ActionTemplate.generate_photo action }
   end

@@ -100,6 +100,5 @@ execute do |operation|
   puts('=' * 50)
   puts "traffic surveillance constructs for #{operation}..."
   puts('-' * 50)
-  AssetTemplate.reset
-  TrafficTemplate.generate(TrafficLoader.new(operation).actions)
+  TrafficTemplate.generate(AssetTemplate.load_plan(TrafficLoader, operation).actions)
 end

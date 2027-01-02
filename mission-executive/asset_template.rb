@@ -42,8 +42,9 @@ module AssetTemplate
 
   # One primary asset stands for a whole plan, so the choice made for one
   # plan must not carry over to the next.
-  def self.reset
+  def self.load_plan(loader, operation)
     @asset = nil
+    loader.new(operation)
   end
 
   def self.generate(asset)
@@ -104,7 +105,6 @@ if $PROGRAM_NAME == __FILE__
     puts "asset modules for #{operation}..."
     puts('-' * 50)
     puts 'dtmc'
-    AssetTemplate.reset
-    ClassLoader.new(operation).assets.each { |asset| AssetTemplate.generate asset }
+    AssetTemplate.load_plan(ClassLoader, operation).assets.each { |asset| AssetTemplate.generate asset }
   end
 end
