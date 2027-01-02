@@ -104,4 +104,4 @@ Warning: hover_action_4 is not a terminal subject constraint
 Success: hover_action_5 is a terminal subject constraint
 
 Success: hummingbird_1 is a primary asset
-Success: ardrone_1 is a primary asset
+Success: ardrone_2 is a primary asset

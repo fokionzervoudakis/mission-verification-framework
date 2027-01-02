@@ -70,4 +70,4 @@ Warning: hover_action_2 is not a terminal subject constraint
 Warning: hover_action_3 is not a terminal subject constraint
 
 Warning: ardrone_1 is not a primary asset
-Warning: hummingbird_1 is not a primary asset
+Warning: hummingbird_2 is not a primary asset

@@ -1,7 +1,7 @@
 :- include(start).
 
 asset(hummingbird_1).
-asset(ardrone_1).
+asset(ardrone_2).
 kinetic_action(hover_action_1).
 kinetic_action(hover_action_2).
 kinetic_action(hover_action_3).
@@ -10,8 +10,8 @@ kinetic_action(hover_action_5).
 has_action(hummingbird_1, hover_action_1).
 has_action(hummingbird_1, hover_action_2).
 has_action(hummingbird_1, hover_action_3).
-has_action(ardrone_1, hover_action_4).
-has_action(ardrone_1, hover_action_5).
+has_action(ardrone_2, hover_action_4).
+has_action(ardrone_2, hover_action_5).
 has_precondition(hover_action_2, hover_action_1).
 has_precondition(hover_action_3, hover_action_2).
 has_precondition(hover_action_3, hover_action_4).
@@ -141,6 +141,6 @@ has_precondition(hover_action_5, hover_action_4).
 
 ?- nl.
 ?- check_primary_asset(hummingbird_1).
-?- check_primary_asset(ardrone_1).
+?- check_primary_asset(ardrone_2).
 
 :- include(stop).
